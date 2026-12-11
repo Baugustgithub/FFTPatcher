@@ -25,6 +25,7 @@ using System.Xml;
 using System.Text;
 using PatcherLib.Datatypes;
 
+#if !NET
 namespace System.Runtime.CompilerServices
 {
     public class ExtensionAttribute : Attribute
@@ -32,6 +33,7 @@ namespace System.Runtime.CompilerServices
 
     }
 }
+#endif
 
 namespace PatcherLib.Utilities
 {
@@ -150,7 +152,7 @@ namespace PatcherLib.Utilities
         public static IDictionary<TKey, TValue> AsReadOnly<TKey, TValue>( this IDictionary<TKey, TValue> dict )
         {
             if (dict.IsReadOnly) return dict;
-            else return new ReadOnlyDictionary<TKey, TValue>( dict, true );
+            else return new PatcherLib.Datatypes.ReadOnlyDictionary<TKey, TValue>( dict, true );
         }
 
         [System.Diagnostics.DebuggerStepThrough]
@@ -160,12 +162,15 @@ namespace PatcherLib.Utilities
         }
 
 
+#if !NET
+        // .NET Framework has no IList<T>.AsReadOnly. net8.0 provides CollectionExtensions.AsReadOnly.
         [System.Diagnostics.DebuggerStepThrough]
         public static ReadOnlyCollection<T> AsReadOnly<T>( this IList<T> list )
         {
             if (list is ReadOnlyCollection<T>) return list as ReadOnlyCollection<T>;
             else return new ReadOnlyCollection<T>( list );
         }
+#endif
 
         [System.Diagnostics.DebuggerStepThrough]
         public static void RemoveAll<T, U>( this IDictionary<T, U> dict, Predicate<T> criteria )

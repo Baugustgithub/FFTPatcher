@@ -41,6 +41,16 @@ namespace PatcherLib.Iso
 
         private static void GetFFTPackResources()
         {
+#if NET
+            using (Stream stream = typeof(FFTPack).Assembly.GetManifestResourceStream("PatcherLib.FFTPackFiles.xml"))
+            {
+                if (stream == null)
+                    throw new FileNotFoundException("Embedded FFTPackFiles.xml was not found.");
+                XmlDocument doc = new XmlDocument();
+                doc.Load(stream);
+                resourcesDoc = doc;
+            }
+#else
             using( MemoryStream memStream = new MemoryStream( PatcherLib.Properties.Resources.Resources_tar, false ) )
             using( GZipInputStream gzStream = new GZipInputStream( memStream ) )
             using ( TarInputStream tarStream = new TarInputStream( gzStream ) )
@@ -57,6 +67,7 @@ namespace PatcherLib.Iso
                     entry = tarStream.GetNextEntry();
                 }
             }
+#endif
         }
 
         private static Dictionary<int, string> fftPackFiles;

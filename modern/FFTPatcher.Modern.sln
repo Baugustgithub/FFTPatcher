@@ -1,0 +1,52 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PatcherLib", "PatcherLib\PatcherLib.csproj", "{E1A342E1-4293-48F6-ABF2-35C3890BA6C2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PatcherLib.Resources", "PatcherLib.Resources\PatcherLib.Resources.csproj", "{BAC27105-F1BE-4AD5-87BB-3D63FCB09987}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ASMEncoding", "ASMEncoding\ASMEncoding.csproj", "{B6918208-60D7-4174-895C-DB05A30446B8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FFTactext.Core", "FFTactext.Core\FFTactext.Core.csproj", "{79D5324B-4300-44FB-8F8B-E11FAC186F9F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FFTorgASM.Core", "FFTorgASM.Core\FFTorgASM.Core.csproj", "{39F84316-C0E4-40B5-8303-14520042D66B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FFTPatcher.Core.Tests", "FFTPatcher.Core.Tests\FFTPatcher.Core.Tests.csproj", "{1043C67F-F353-4792-927B-78D3A6B89850}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E1A342E1-4293-48F6-ABF2-35C3890BA6C2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E1A342E1-4293-48F6-ABF2-35C3890BA6C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E1A342E1-4293-48F6-ABF2-35C3890BA6C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E1A342E1-4293-48F6-ABF2-35C3890BA6C2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BAC27105-F1BE-4AD5-87BB-3D63FCB09987}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BAC27105-F1BE-4AD5-87BB-3D63FCB09987}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BAC27105-F1BE-4AD5-87BB-3D63FCB09987}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BAC27105-F1BE-4AD5-87BB-3D63FCB09987}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B6918208-60D7-4174-895C-DB05A30446B8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B6918208-60D7-4174-895C-DB05A30446B8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B6918208-60D7-4174-895C-DB05A30446B8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B6918208-60D7-4174-895C-DB05A30446B8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{79D5324B-4300-44FB-8F8B-E11FAC186F9F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{79D5324B-4300-44FB-8F8B-E11FAC186F9F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{79D5324B-4300-44FB-8F8B-E11FAC186F9F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{79D5324B-4300-44FB-8F8B-E11FAC186F9F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{39F84316-C0E4-40B5-8303-14520042D66B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{39F84316-C0E4-40B5-8303-14520042D66B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{39F84316-C0E4-40B5-8303-14520042D66B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{39F84316-C0E4-40B5-8303-14520042D66B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1043C67F-F353-4792-927B-78D3A6B89850}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1043C67F-F353-4792-927B-78D3A6B89850}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1043C67F-F353-4792-927B-78D3A6B89850}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1043C67F-F353-4792-927B-78D3A6B89850}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

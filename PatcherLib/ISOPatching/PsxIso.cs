@@ -19,7 +19,6 @@
 
 using System.Collections.Generic;
 using System.IO;
-using System.Windows.Forms;
 using System;
 using PatcherLib.Utilities;
 using PatcherLib.Datatypes;

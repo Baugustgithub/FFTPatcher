@@ -25,7 +25,6 @@ using System.Text.RegularExpressions;
 using PatcherLib.Datatypes;
 using PatcherLib.Utilities;
 using System.IO;
-using System.Windows.Forms;
 
 namespace PatcherLib.TextUtilities
 {
@@ -813,6 +812,12 @@ namespace PatcherLib.TextUtilities
             {
                 if( sectionBytes[i] >= 0xF0 && sectionBytes[i] <= 0xF3 )
                 {
+                    if( i + 2 >= sectionBytes.Count )
+                    {
+                        result.Add( sectionBytes[i] );
+                        continue;
+                    }
+
                     int length;
                     int jump;
                     ProcessPointer( new byte[] { sectionBytes[i], sectionBytes[i + 1], sectionBytes[i + 2] }, out length, out jump );
@@ -839,6 +844,9 @@ namespace PatcherLib.TextUtilities
         {
             //if (terminators.Count == 1)
             //    return ProcessList(bytes, terminators[0], charmap);
+
+            if (bytes == null || bytes.Count == 0)
+                return new List<string>();
 
             IList<IList<byte>> words = bytes.Split(terminators);
 

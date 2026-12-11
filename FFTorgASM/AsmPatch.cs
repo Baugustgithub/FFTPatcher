@@ -11,6 +11,7 @@ namespace FFTorgASM
 {
     class FileAsmPatch : AsmPatch
     {
+#if !NET
         private static System.Windows.Forms.OpenFileDialog ofd;
 
         private static System.Windows.Forms.OpenFileDialog OpenFileDialog
@@ -32,6 +33,7 @@ namespace FFTorgASM
             }
                 
         }
+#endif
 
         private InputFilePatch patch;
         public FileAsmPatch( string name, string filename, string description, InputFilePatch patch )
@@ -47,6 +49,9 @@ namespace FFTorgASM
 
         public override bool ValidatePatch()
         {
+#if NET
+            return !string.IsNullOrEmpty( patch.Filename );
+#else
             bool result = false;
             System.Windows.Forms.MethodInvoker mi = delegate()
             {
@@ -77,6 +82,7 @@ namespace FFTorgASM
             mi();
 
             return result;
+#endif
         }
 
     }

@@ -110,6 +110,10 @@ namespace PatcherLib.Datatypes
             }
 
 #if DEBUG
+#if NET
+            if (System.OperatingSystem.IsWindows())
+            {
+#endif
             using ( System.Drawing.Bitmap b = new System.Drawing.Bitmap( 550, 560 ) )
             {
                 for ( int i = 0; i < 2200; i++ )
@@ -118,6 +122,9 @@ namespace PatcherLib.Datatypes
                 }
                 b.Save( "font.png", System.Drawing.Imaging.ImageFormat.Png );
             }
+#if NET
+            }
+#endif
 #endif            
         }
 

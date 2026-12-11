@@ -169,7 +169,7 @@ namespace FFTPatcher.TextEditor
 
         private static Set<string> GetPspDteGroups()
         {
-            return GetDteGroups( new FFTFont( PSPResources.Binaries.Font, PSXResources.Binaries.FontWidths ), TextUtilities.PSPMap, PSPResources.CharacterSet );
+            return GetDteGroups( new FFTFont( PSPResources.Binaries.Font, PSPResources.Binaries.FontWidths ), TextUtilities.PSPMap, PSPResources.CharacterSet );
         }
 
 

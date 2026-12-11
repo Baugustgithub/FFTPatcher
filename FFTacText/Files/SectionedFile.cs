@@ -35,12 +35,36 @@ namespace FFTPatcher.TextEditor
             for ( int i = 0; i < NumberOfSections; i++ )
             {
                 uint start = PatcherLib.Utilities.Utilities.BytesToUInt32( bytes.Sub( i * 4, ( i + 1 ) * 4 - 1 ) );
-                uint stop = PatcherLib.Utilities.Utilities.BytesToUInt32( bytes.Sub( ( i + 1 ) * 4, ( i + 2 ) * 4 - 1 ) ) - 1;
+                bool emptySection = false;
+                uint stop = 0;
                 if ( i == NumberOfSections - 1 )
                 {
-                    stop = (uint)bytes.Count - 1 - (uint)DataStart;
+                    if ( (uint)bytes.Count <= (uint)DataStart )
+                    {
+                        emptySection = true;
+                    }
+                    else
+                    {
+                        uint end = (uint)bytes.Count - 1 - (uint)DataStart;
+                        if ( end < start )
+                            emptySection = true;
+                        else
+                            stop = end;
+                    }
                 }
-                IList<byte> thisSection = bytes.Sub( (int)( start + DataStart ), (int)( stop + DataStart ) );
+                else
+                {
+                    // A repeated pointer is an empty section (OPEN.LZW placeholders). Subtracting
+                    // one from an equal pointer used to build an inverted range and throw.
+                    uint next = PatcherLib.Utilities.Utilities.BytesToUInt32( bytes.Sub( ( i + 1 ) * 4, ( i + 2 ) * 4 - 1 ) );
+                    if ( next <= start )
+                        emptySection = true;
+                    else
+                        stop = next - 1;
+                }
+                IList<byte> thisSection = emptySection
+                    ? new byte[0]
+                    : bytes.Sub( (int)( start + DataStart ), (int)( stop + DataStart ) );
                 if ( compressible )
                 {
                     thisSection = TextUtilities.Decompress( bytes, thisSection, (int)( start + DataStart ) );

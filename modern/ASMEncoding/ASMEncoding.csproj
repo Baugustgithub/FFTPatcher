@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>ASMEncoding</RootNamespace>
+    <AssemblyName>ASMEncoding</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>0.498.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../ASMEncoding/**/*.cs"
+             Exclude="../../ASMEncoding/Properties/AssemblyInfo.cs" />
+    <None Include="../../ASMEncoding/ASMEncodingData/*.*"
+          Link="ASMEncodingData/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

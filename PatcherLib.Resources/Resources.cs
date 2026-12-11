@@ -30,7 +30,6 @@ namespace PatcherLib
     using PatcherLib.Datatypes;
     using PatcherLib.Utilities;
     using System.Diagnostics;
-    using System.Runtime.Remoting.Messaging;
     using System.Xml;
     public static class ResourcesClass
     {
@@ -282,7 +281,7 @@ namespace PatcherLib
 
         private static void InitResourcesClass()
         {
-            using (MemoryStream memStream = new MemoryStream(PatcherLib.Resources.Properties.Resources.ZippedResources, false))
+            using (MemoryStream memStream = new MemoryStream(LoadZippedResources(), false))
             using (GZipInputStream gzStream = new GZipInputStream(memStream))
             using (TarInputStream tarStream = new TarInputStream(gzStream))
             {
@@ -295,7 +294,7 @@ namespace PatcherLib
                     {
                         byte[] bytes = new byte[entry.Size];
                         StreamUtils.ReadFully(tarStream, bytes);
-                        tempDefault[entry.Name] = bytes.AsReadOnly();
+                        tempDefault[NormalizeArchiveName(entry.Name)] = bytes.AsReadOnly();
                     }
                     entry = tarStream.GetNextEntry();
                 }
@@ -303,7 +302,7 @@ namespace PatcherLib
                 DefaultZipFileContents = new PatcherLib.Datatypes.ReadOnlyDictionary<string, IList<byte>>(tempDefault);
             }
 
-            string defaultsFile = Path.Combine(Path.GetDirectoryName(System.Windows.Forms.Application.ExecutablePath), "Resources.zip");
+            string defaultsFile = Path.Combine(GetApplicationDirectory(), "Resources.zip");
 
             if (File.Exists(defaultsFile))
             {
@@ -347,6 +346,44 @@ namespace PatcherLib
             }
 
             abilityFormulasDoc = ZipFileContents[Paths.AbilityFormulasXML].ToUTF8String().ToXmlDocument();
+        }
+
+        private static byte[] LoadZippedResources()
+        {
+#if NET
+            using (Stream stream = typeof(ResourcesClass).Assembly.GetManifestResourceStream("PatcherLib.Resources.DefaultResources.tar.gz"))
+            {
+                if (stream == null)
+                    throw new FileNotFoundException("Embedded default resources archive was not found.");
+                using (MemoryStream copy = new MemoryStream())
+                {
+                    stream.CopyTo(copy);
+                    return copy.ToArray();
+                }
+            }
+#else
+            return PatcherLib.Resources.Properties.Resources.ZippedResources;
+#endif
+        }
+
+        private static string GetApplicationDirectory()
+        {
+#if NET
+            return AppContext.BaseDirectory;
+#else
+            return Path.GetDirectoryName(System.Windows.Forms.Application.ExecutablePath);
+#endif
+        }
+
+        private static string NormalizeArchiveName(string name)
+        {
+            if (string.IsNullOrEmpty(name))
+                return string.Empty;
+
+            name = name.Replace('\\', '/');
+            if (name.StartsWith("./"))
+                name = name.Substring(2);
+            return name;
         }
 
         public static void GenerateDefaultResourcesZip(string filename)
