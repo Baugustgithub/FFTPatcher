@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>PatcherLib</RootNamespace>
+    <AssemblyName>PatcherLib</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>0.498.0</Version>
+    <Description>Cross-platform FFTPatcher patching, ISO, and text core.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="FFTPatcher.Core.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Drawing.Common" Version="8.0.11" />
+    <Reference Include="ICSharpCode.SharpZipLib">
+      <HintPath>../../PatcherLib/Resources/ICSharpCode.SharpZipLib.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="../../PatcherLib/**/*.cs"
+             Exclude="../../PatcherLib/Properties/AssemblyInfo.cs;
+                      ../../PatcherLib/Properties/Resources.Designer.cs;
+                      ../../PatcherLib/MyMessageBox.cs;
+                      ../../PatcherLib/ProgressBarWithText.cs;
+                      ../../PatcherLib/Controls/**/*.cs" />
+    <EmbeddedResource Include="../../PatcherLib/Resources/FFTPackFiles.xml">
+      <LogicalName>PatcherLib.FFTPackFiles.xml</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

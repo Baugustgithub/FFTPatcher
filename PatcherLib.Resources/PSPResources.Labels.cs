@@ -36,7 +36,7 @@ namespace PatcherLib
                 if (!typeMap.ContainsKey(type))
                 {
                     typeMap[type] =
-                        ResourcesClass.GetLabelsFromXmlNodes(typeInfo[type]).AsReadOnly();
+                        PatcherLib.Utilities.ExtensionMethods.AsReadOnly(ResourcesClass.GetLabelsFromXmlNodes(typeInfo[type]));
                 }
                 return typeMap[type];
             }

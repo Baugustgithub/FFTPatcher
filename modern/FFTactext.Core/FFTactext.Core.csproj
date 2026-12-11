@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>FFTPatcher.TextEditor</RootNamespace>
+    <AssemblyName>FFTactext</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>0.498.0</Version>
+    <Description>FFTactext file, DTE, and text-section core without WinForms.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="FFTPatcher.Core.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../PatcherLib/PatcherLib.csproj" />
+    <ProjectReference Include="../PatcherLib.Resources/PatcherLib.Resources.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="Shims/ProgressForm.cs" />
+    <Compile Include="../../FFTacText/**/*.cs"
+             Exclude="../../FFTacText/Properties/AssemblyInfo.cs;
+                      ../../FFTacText/Properties/Resources.Designer.cs;
+                      ../../FFTacText/Program.cs;
+                      ../../FFTacText/MainForm.cs;
+                      ../../FFTacText/MainForm.Designer.cs;
+                      ../../FFTacText/About.cs;
+                      ../../FFTacText/About.Designer.cs;
+                      ../../FFTacText/ImportForm.cs;
+                      ../../FFTacText/ImportForm.Designer.cs;
+                      ../../FFTacText/CharmapForm.cs;
+                      ../../FFTacText/CharmapForm.Designer.cs;
+                      ../../FFTacText/CharmapViewer.cs;
+                      ../../FFTacText/CharmapViewer.Designer.cs;
+                      ../../FFTacText/ProgressForm.cs;
+                      ../../FFTacText/ProgressForm.Designer.cs;
+                      ../../FFTacText/Editors/**/*.cs;
+                      ../../FFTacText/Utilities/Resources.cs" />
+  </ItemGroup>
+</Project>

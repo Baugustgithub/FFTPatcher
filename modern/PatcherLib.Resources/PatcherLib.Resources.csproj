@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>PatcherLib.Resources</RootNamespace>
+    <AssemblyName>PatcherLib.Resources</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>0.498.0</Version>
+    <DefaultResourcesArchive>$(MSBuildProjectDirectory)/generated/DefaultResources.tar.gz</DefaultResourcesArchive>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../PatcherLib/PatcherLib.csproj" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.11" />
+    <Reference Include="ICSharpCode.SharpZipLib">
+      <HintPath>../../PatcherLib/Resources/ICSharpCode.SharpZipLib.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="../../PatcherLib.Resources/**/*.cs"
+             Exclude="../../PatcherLib.Resources/Properties/AssemblyInfo.cs;
+                      ../../PatcherLib.Resources/Properties/Resources.Designer.cs" />
+  </ItemGroup>
+
+  <Target Name="CreateDefaultResourcesArchive" BeforeTargets="AssignTargetPaths">
+    <MakeDir Directories="$(MSBuildProjectDirectory)/generated" />
+    <Exec Command="tar --format=ustar -czf &quot;$(DefaultResourcesArchive)&quot; --exclude='*.gz' -C &quot;$(MSBuildThisFileDirectory)../../PatcherLib.Resources/Resources&quot; ." />
+    <ItemGroup>
+      <EmbeddedResource Include="$(DefaultResourcesArchive)">
+        <LogicalName>PatcherLib.Resources.DefaultResources.tar.gz</LogicalName>
+      </EmbeddedResource>
+    </ItemGroup>
+  </Target>
+</Project>

@@ -5,84 +5,84 @@ using Lokad;
 
 namespace PatcherLib.Datatypes
 {
-    public class TupleDictionary<TKey1, TKey2, TValue> : IDictionary<Tuple<TKey1, TKey2>, TValue>
+    public class TupleDictionary<TKey1, TKey2, TValue> : IDictionary<Lokad.Tuple<TKey1, TKey2>, TValue>
     {
-        Dictionary<Tuple<TKey1, TKey2>, TValue> _innerDict;
+        Dictionary<Lokad.Tuple<TKey1, TKey2>, TValue> _innerDict;
 
         public TupleDictionary()
         {
-            _innerDict = new Dictionary<Tuple<TKey1, TKey2>, TValue>();
+            _innerDict = new Dictionary<Lokad.Tuple<TKey1, TKey2>, TValue>();
             IsReadOnly = false;
         }
 
-        public TupleDictionary( IDictionary<Tuple<TKey1, TKey2>, TValue> baseDict )
+        public TupleDictionary( IDictionary<Lokad.Tuple<TKey1, TKey2>, TValue> baseDict )
             : this( baseDict, false, false )
         {
         }
 
-        public TupleDictionary(IDictionary<Tuple<TKey1, TKey2>, TValue> baseDict, bool readOnly, bool getSetOnly )
+        public TupleDictionary(IDictionary<Lokad.Tuple<TKey1, TKey2>, TValue> baseDict, bool readOnly, bool getSetOnly )
         {
-            _innerDict = new Dictionary<Tuple<TKey1, TKey2>, TValue>( baseDict );
+            _innerDict = new Dictionary<Lokad.Tuple<TKey1, TKey2>, TValue>( baseDict );
             IsReadOnly = readOnly;
             IsGetSetOnly = getSetOnly;
         }
 
         public TValue this[TKey1 key1, TKey2 key2]
         {
-            get { return this[Tuple.From( key1, key2 )]; }
+            get { return this[Lokad.Tuple.From( key1, key2 )]; }
             set 
             {
-                this[Tuple.From( key1, key2 )] = value; 
+                this[Lokad.Tuple.From( key1, key2 )] = value; 
             }
         }
 
         public bool ContainsKey( TKey1 key1, TKey2 key2 )
         {
-            return ContainsKey( Tuple.From( key1, key2 ) );
+            return ContainsKey( Lokad.Tuple.From( key1, key2 ) );
         }
 
         public void Add( TKey1 key1, TKey2 key2, TValue value )
         {
-            Add( Tuple.From( key1, key2 ), value );
+            Add( Lokad.Tuple.From( key1, key2 ), value );
         }
 
         public bool Remove( TKey1 key1, TKey2 key2 )
         {
-            return Remove( Tuple.From( key1, key2 ) );
+            return Remove( Lokad.Tuple.From( key1, key2 ) );
         }
 
         public bool TryGetValue( TKey1 key1, TKey2 key2, out TValue value )
         {
-            return TryGetValue( Tuple.From( key1, key2 ), out value );
+            return TryGetValue( Lokad.Tuple.From( key1, key2 ), out value );
         }
 
 
 
-        public void Add( Tuple<TKey1, TKey2> key, TValue value )
+        public void Add( Lokad.Tuple<TKey1, TKey2> key, TValue value )
         {
             if (IsReadOnly || IsGetSetOnly)
                 throw new InvalidOperationException( "Dictionary is readonly" );
             _innerDict[key] = value;
         }
 
-        public bool ContainsKey( Tuple<TKey1, TKey2> key )
+        public bool ContainsKey( Lokad.Tuple<TKey1, TKey2> key )
         {
             return _innerDict.ContainsKey( key );
         }
 
-        public ICollection<Tuple<TKey1, TKey2>> Keys
+        public ICollection<Lokad.Tuple<TKey1, TKey2>> Keys
         {
             get { return _innerDict.Keys; }
         }
 
-        public bool Remove( Tuple<TKey1, TKey2> key )
+        public bool Remove( Lokad.Tuple<TKey1, TKey2> key )
         {
             if (IsReadOnly || IsGetSetOnly)
                 throw new InvalidOperationException( "Dictionary is readonly" );
             return _innerDict.Remove( key );
         }
 
-        public bool TryGetValue( Tuple<TKey1, TKey2> key, out TValue value )
+        public bool TryGetValue( Lokad.Tuple<TKey1, TKey2> key, out TValue value )
         {
             return _innerDict.TryGetValue( key, out value );
         }
@@ -92,7 +92,7 @@ namespace PatcherLib.Datatypes
             get { return _innerDict.Values; }
         }
 
-        public TValue this[Tuple<TKey1, TKey2> key]
+        public TValue this[Lokad.Tuple<TKey1, TKey2> key]
         {
             get
             {
@@ -106,7 +106,7 @@ namespace PatcherLib.Datatypes
             }
         }
 
-        public void Add( KeyValuePair<Tuple<TKey1, TKey2>, TValue> item )
+        public void Add( KeyValuePair<Lokad.Tuple<TKey1, TKey2>, TValue> item )
         {
             if (IsReadOnly || IsGetSetOnly)
                 throw new InvalidOperationException( "Dictionary is readonly" );
@@ -120,14 +120,14 @@ namespace PatcherLib.Datatypes
             _innerDict.Clear();
         }
 
-        public bool Contains( KeyValuePair<Tuple<TKey1, TKey2>, TValue> item )
+        public bool Contains( KeyValuePair<Lokad.Tuple<TKey1, TKey2>, TValue> item )
         {
-            return ((IDictionary<Tuple<TKey1,TKey2>,TValue>)_innerDict).Contains( item );
+            return ((IDictionary<Lokad.Tuple<TKey1,TKey2>,TValue>)_innerDict).Contains( item );
         }
 
-        public void CopyTo( KeyValuePair<Tuple<TKey1, TKey2>, TValue>[] array, int arrayIndex )
+        public void CopyTo( KeyValuePair<Lokad.Tuple<TKey1, TKey2>, TValue>[] array, int arrayIndex )
         {
-            ((IDictionary<Tuple<TKey1, TKey2>, TValue>)_innerDict).CopyTo( array, arrayIndex );
+            ((IDictionary<Lokad.Tuple<TKey1, TKey2>, TValue>)_innerDict).CopyTo( array, arrayIndex );
         }
 
         public int Count
@@ -143,16 +143,16 @@ namespace PatcherLib.Datatypes
 
         public bool IsGetSetOnly { get; private set; }
 
-        public bool Remove( KeyValuePair<Tuple<TKey1, TKey2>, TValue> item )
+        public bool Remove( KeyValuePair<Lokad.Tuple<TKey1, TKey2>, TValue> item )
         {
             if (IsReadOnly || IsGetSetOnly)
                 throw new InvalidOperationException( "Dictionary is readonly" );
-            return ((IDictionary<Tuple<TKey1, TKey2>, TValue>)_innerDict).Remove( item );
+            return ((IDictionary<Lokad.Tuple<TKey1, TKey2>, TValue>)_innerDict).Remove( item );
         }
 
-        public IEnumerator<KeyValuePair<Tuple<TKey1, TKey2>, TValue>> GetEnumerator()
+        public IEnumerator<KeyValuePair<Lokad.Tuple<TKey1, TKey2>, TValue>> GetEnumerator()
         {
-            return ((IDictionary<Tuple<TKey1, TKey2>, TValue>)_innerDict).GetEnumerator();
+            return ((IDictionary<Lokad.Tuple<TKey1, TKey2>, TValue>)_innerDict).GetEnumerator();
         }
 
         System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()

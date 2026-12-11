@@ -137,7 +137,8 @@ namespace FFTPatcher.TextEditor
                     List<Glyph> glyphs = new List<Glyph>(defaultFont.Glyphs);
                     glyphs.Sort((a, b) => b.Width.CompareTo(a.Width));
 
-                    for (int i = MinDteByte; i < (DTE.MaxDteByte - DTE.MinDteByte + 1); i++)
+                    // Slot index is the character byte (0x56..0xCF), not the count of slots.
+                    for (int i = MinDteByte; i <= DTE.MaxDteByte; i++)
                     {
                         IList<byte> bytes = fontBytes.Sub(i * DTE.characterSize, (i + 1) * DTE.characterSize - 1);
                         Glyph first = DetermineFirstCharacter(glyphs, bytes, widthBytes[i]);

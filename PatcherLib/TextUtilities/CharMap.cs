@@ -114,7 +114,9 @@ namespace PatcherLib.TextUtilities
             }
             else
             {
-                return new byte[] { (byte)((i & 0xFF000) >> 16), (byte)((i & 0xFF00) >> 8), (byte)(i & 0xFF) };
+                // Values at or above 0x10000 are three-byte sequences (0xF0-0xF3 literals included).
+                // The high byte lives in bits 16-23; masking with 0xFF000 drops that nibble.
+                return new byte[] { (byte)((i >> 16) & 0xFF), (byte)((i >> 8) & 0xFF), (byte)(i & 0xFF) };
             }
         }
 
@@ -129,7 +131,7 @@ namespace PatcherLib.TextUtilities
             int resultPos = pos + 1;
             byte val = bytes[pos];
             int key = val;
-            if( (val >= 0xD0 && val <= 0xDA) ||
+            if( ((val >= 0xD0 && val <= 0xDA) ||
                 (val == 0xE2) ||
                 (val == 0xE3) ||
                 (val == 0xE7) ||
@@ -137,7 +139,8 @@ namespace PatcherLib.TextUtilities
                 (val == 0xEC) ||
                 (val == 0xEE) ||
                 (val == 0xF5) ||
-                (val == 0xF6) )
+                (val == 0xF6)) &&
+                (pos + 1) < bytes.Count )
             {
                 byte nextVal = bytes[pos + 1];
                 resultPos++;
